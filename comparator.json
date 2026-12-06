@@ -2,7 +2,9 @@
   "challenge_module": "Showcase",
   "solution_module": "Showcase_WithProofs",
   "theorem_names": [
-    "Thomson11.thomson_11_points"
+    "Thomson11.thomson_11_points",
+    "Thomson11.thomson_11_structure",
+    "Thomson11.faces_eq_edge_contracted_icosahedron"
   ],
   "definition_names": [
     "Thomson11.Point",
@@ -10,7 +12,13 @@
     "Thomson11.E",
     "Thomson11.Congruent",
     "Thomson11.IsUniqueMinimizer",
-    "Thomson11.X₀"
+    "Thomson11.X₀",
+    "Thomson11.IsFace",
+    "Thomson11.faces",
+    "Thomson11.icosahedronFaces",
+    "Thomson11.icosahedronLabel",
+    "Thomson11.σA",
+    "Thomson11.σB"
   ],
   "permitted_axioms": [
     "propext",

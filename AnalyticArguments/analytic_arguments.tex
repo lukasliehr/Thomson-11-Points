@@ -78,10 +78,10 @@
 
 \title[The Thomson problem for eleven points]{The Thomson problem for eleven points:\\ the arguments of the proof}
 
-\date{November 2026}
+\date{December 2026}
 
 \begin{abstract}
-This note accompanies the Lean verification of the Thomson problem for eleven points on the sphere $\Sph^2$. It states the theorem, the statements that the proof takes from its certificates, and the analytic arguments that lead from these statements to the theorem. All of it is verified in Lean; the note names the theorems of Lean that correspond to its statements.
+This note accompanies the Lean verification of the Thomson problem for eleven points on the sphere $\Sph^2$. It states the theorem, the statements that the proof takes from its certificates, and the analytic arguments that lead from these statements to the theorem. A second theorem shows that the minimizer is an edge-contracted icosahedron with the symmetry group $C_{2v}$. All of it is verified in Lean; the note names the theorems of Lean that correspond to its statements.
 \end{abstract}
 
 \maketitle
@@ -127,11 +127,38 @@ There is a configuration $X^* = (X^*_1, \dots, X^*_{11})$ of distinct points of 
 \end{enumerate}
 \end{theorem}
 
-So the Coulomb energy of eleven points on the sphere has a minimizer, the minimizer is unique up to orthogonal maps and relabelling, and its coordinates are known up to $10^{-10}$. The theorem does not state the symmetry group of the minimizer.
+So the Coulomb energy of eleven points on the sphere has a minimizer, the minimizer is unique up to orthogonal maps and relabelling, and its coordinates are known up to $10^{-10}$. Theorem \ref{thm:structure} at the end of this section adds the shape and the symmetry group of the minimizer.
 
 {\sloppy In Lean the theorem is \lean{Thomson11.thomson\_11\_points}. The file \file{Showcase.lean} states it with Mathlib alone: the Euclidean space $\R^3$ with its norm, finite sums, linear isometries and permutations. The file \file{Showcase_WithProofs.lean} contains the same statement with its proof. The library states the theorem with coordinates, as the proposition \lean{N11.Thomson11} of the file \file{LeanCode/N11/Statement.lean}. The theorem \lean{N11.T6A.thomson11} is a proof of this proposition, and \file{Showcase_WithProofs.lean} passes from it to the form of \file{Showcase.lean}. These theorems depend on the three standard axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.\par}
 
-\emph{The structure of the proof.} The proof has a computational part and an analytic part. The computational part consists of seven statements, (G1) to (G7), each of which is established by certificates: finite data, on which the kernel of Lean evaluates a checker whose soundness is a theorem of Lean. Section \ref{sec:n11g} contains the statements (G1) to (G6) and the theorem about configurations that follows from them (Theorem \ref{thm:routeg}). Section \ref{sec:n11glocal} contains statement (G7), on a neighbourhood of the minimizer (Theorem \ref{thm:gseven}). Section \ref{sec:n11full} contains the analytic arguments that lead from Theorems \ref{thm:routeg} and \ref{thm:gseven} to Theorem \ref{thm:thomson11}. Section \ref{sec:lean} lists the parts of the proof in Lean.
+\emph{The structure of the proof.} The proof has a computational part and an analytic part. The computational part consists of seven statements, (G1) to (G7), each of which is established by certificates: finite data, on which the kernel of Lean evaluates a checker whose soundness is a theorem of Lean. Section \ref{sec:n11g} contains the statements (G1) to (G6) and the theorem about configurations that follows from them (Theorem \ref{thm:routeg}). Section \ref{sec:n11glocal} contains statement (G7), on a neighbourhood of the minimizer (Theorem \ref{thm:gseven}). Section \ref{sec:n11full} contains the analytic arguments that lead from Theorems \ref{thm:routeg} and \ref{thm:gseven} to Theorem \ref{thm:thomson11}. Section \ref{sec:structure} contains the proof of Theorem \ref{thm:structure}. Section \ref{sec:lean} lists the parts of the proof in Lean.
+
+\emph{The shape and the symmetry of the minimizer.} Three points $x_a, x_b, x_c$ of a configuration \emph{span a face} if there are $n \in \R^3$ and $h \in \R$ with $\langle n, x_a \rangle = \langle n, x_b \rangle = \langle n, x_c \rangle = h$ and $\langle n, x_q \rangle < h$ for all other points $x_q$: a plane contains the three points and leaves all other points strictly on one side. Let $\sigma_A = (2\;8)(3\;10)(4\;9)(7\;11)$ and $\sigma_B = (2\;11)(5\;6)(7\;8)$.
+
+\begin{theorem}[The shape and the symmetry of the minimizer]\label{thm:structure}
+There is a configuration $X^*$ with the properties (a), (b) and (c) of Theorem \ref{thm:thomson11} and with the following properties.
+\begin{enumerate}
+    \item[(d)] For $a < b < c$ the points $X^*_a$, $X^*_b$, $X^*_c$ span a face if and only if $\{a, b, c\}$ is one of the $18$ triples of Table \ref{tab:faces}.
+    \item[(e)] Let $R_A$ and $R_B$ be the reflections in the planes through the origin that are orthogonal to $X^*_2 - X^*_8$ and to $X^*_2 - X^*_{11}$. Then $R_A X^*_i = X^*_{\sigma_A(i)}$ and $R_B X^*_i = X^*_{\sigma_B(i)}$ for all $i$, and the two planes are orthogonal.
+    \item[(f)] If an orthogonal map $U$ maps every point of $X^*$ to a point of $X^*$, then $U$ is one of $\mathrm{id}$, $R_A$, $R_B$ and $R_A R_B$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\{1, 2, 8\}$ & $\{1, 2, 10\}$ & $\{1, 3, 7\}$ & $\{1, 3, 8\}$ & $\{1, 7, 11\}$ & $\{1, 10, 11\}$ \\
+$\{2, 4, 6\}$ & $\{2, 4, 10\}$ & $\{2, 6, 8\}$ & $\{3, 7, 9\}$ & $\{3, 8, 9\}$ & $\{4, 5, 6\}$ \\
+$\{4, 5, 11\}$ & $\{4, 10, 11\}$ & $\{5, 6, 9\}$ & $\{5, 7, 9\}$ & $\{5, 7, 11\}$ & $\{6, 8, 9\}$ \\
+\bottomrule
+\end{tabular}
+\caption{The faces of the minimizer: the triples of Theorem \ref{thm:structure} (d).}\label{tab:faces}
+\end{table}
+
+The $18$ triangles of Table \ref{tab:faces} are the faces of an icosahedron in which one edge is contracted to the point $1$: the point $1$ has six neighbours, the points $3$ and $10$ have four, and the other points five. Every edge lies in two of the triangles, so they form a closed surface, and they are all the faces of the convex hull of $X^*$. So the convex hull of $X^*$ is an \emph{edge-contracted icosahedron}, with $11$ vertices, $27$ edges and $18$ triangular faces. By (e) and (f) the symmetry group of $X^*$ is the group $C_{2v}$ of order four: the identity, the two reflections, and the rotation $R_A R_B$ by $180$ degrees about the line in which the two planes meet, which passes through $X^*_1$.
+
+{\sloppy In Lean Theorem \ref{thm:structure} is \lean{Thomson11.thomson\_11\_structure}. The file \file{Showcase.lean} states it, and the file \file{Showcase_WithProofs.lean} contains its proof. There the points are labelled $0, \dots, 10$, the reflections are those of Mathlib, and the symmetries are the linear isometries. With coordinates it is the proposition \lean{N11.Thomson11Structure} of \file{LeanCode/N11/Structure/Statement.lean}. The theorem \lean{Thomson11.faces\_eq\_edge\_contracted\_icosahedron} identifies the triangles of Table \ref{tab:faces} with the faces of the edge-contracted icosahedron.\par}
 
 \section{The computational statements}\label{sec:n11g}
 
@@ -368,8 +395,38 @@ The condition of the gauge holds for the scaled configurations and not for $e$; 
 
 \emph{The end of the proof.} Let $x$ be a minimizer, which exists by (A3). Its numbering and its alignment yield a configuration $Z$ of the sphere that arises from $x$ by a relabelling and an orthogonal map, with $|Z_i - p_i| \leq 10^{-11}$ and with the condition of the gauge; it is a minimizer and hence critical. We set $X^* = Z$. Every coordinate of $p$ differs from that of $X^{\circ}$ by at most $5 \cdot 10^{-16}$, which gives (a). We have $E(X^*) \leq E(\tilde X) \leq \tilde E$ by Theorem \ref{thm:routeg}, and $E(X^*) > \tilde E - 10^{-6}$ by \eqref{eq:n11pen}, which gives (b). If $x'$ is a configuration of distinct points of the sphere with $E(x') = E(X^*)$, then $x'$ is a minimizer, the same steps yield a configuration $Z'$, and $Z' = Z$ by the uniqueness. So $x'$ arises from $X^*$ by an orthogonal map and a relabelling. Conversely, a configuration that arises from $X^*$ in this way has the energy $E(X^*)$ by (A1). This gives (c).
 
+\section{The shape and the symmetry}\label{sec:structure}
+
+In this section we prove Theorem \ref{thm:structure}. The proof uses the table $X^{\circ}$ and the proof of Theorem \ref{thm:thomson11}, and no further certificate.
+
+\subsection{The faces}
+
+Let $x$ be a configuration with $|x_{i,k} - X^{\circ}_{i,k}| \leq 10^{-10}$ for all $i$ and $k$. For points $a, b, c, q$ let $D_x(a, b, c; q) = \det(x_b - x_a, x_c - x_a, x_q - x_a)$; its sign tells on which side of the plane through $x_a$, $x_b$, $x_c$ the point $x_q$ lies. For $X^{\circ}$ these determinants are integers in units of $10^{-45}$, and the kernel evaluates them: for each of the $18$ triangles of Table \ref{tab:faces} all other points lie on one side of its plane, and for each of the other $147$ triangles there are points on both sides, with $|D_{X^{\circ}}| \geq \tfrac{1}{10}$ for all of these points; in fact these determinants are at least $0.4$ in absolute value. A change of the coordinates by at most $10^{-10}$ changes a determinant by at most $10^{-7}$, so the determinants of $x$ have the same signs. If all other points lie on one side of the plane through $x_a$, $x_b$, $x_c$, then $(x_b - x_a) \times (x_c - x_a)$ or its negative is a normal $n$ as in the definition of a face. If two points $x_q$ and $x_{q'}$ lie on different sides, then no such normal exists. Indeed, a normal $n$ of a face is orthogonal to $u = x_b - x_a$ and to $v = x_c - x_a$, and the identity
+$$
+\det(u, v, w) \, |n|^2 = \langle n, u \rangle \det(n, v, w) + \langle n, v \rangle \det(n, w, u) + \langle n, w \rangle \det(n, u, v)
+$$
+gives $\det(u, v, w) \, |n|^2 = \langle n, w \rangle \det(n, u, v)$ for $w = x_q - x_a$ and for $w = x_{q'} - x_a$. The left-hand sides have different signs, and $\langle n, w \rangle < 0$ in both cases. Hence the faces of $x$ are the triangles of Table \ref{tab:faces}; this proves (d) for every configuration within $10^{-10}$ of $X^{\circ}$. A further evaluation of the kernel shows that these triangles are the faces of the icosahedron with one edge contracted. In Lean (namespace \lean{N11.Structure}, file \file{Shape.lean}) these are the theorems \lean{isFace\_iff} and \lean{faces\_eq\_contracted\_icosahedron}.
+
+\subsection{The symmetries}
+
+Let $s$ be a permutation of $\{1, \dots, 11\}$ with $\bigl| \langle X^{\circ}_{s(i)}, X^{\circ}_{s(j)} \rangle - \langle X^{\circ}_i, X^{\circ}_j \rangle \bigr| \leq 2 \cdot 10^{-15}$ for all $i, j$. The kernel checks this for $\sigma_A$ and $\sigma_B$, with integers in units of $10^{-30}$; the largest difference is $1.24 \cdot 10^{-15}$. Let $Z$ be the configuration $X^*$ of the end of the proof of Theorem \ref{thm:thomson11}: a critical minimizer with $|Z_i - p_i| \leq 10^{-11}$ for all $i$ whose scaled form satisfies the condition of the gauge. We show that there is an orthogonal map $U$ with $U Z_{s(i)} = Z_i$ for all $i$.
+
+The configuration $Z' = (Z_{s(1)}, \dots, Z_{s(11)})$ is a minimizer. The inner products of a configuration within $10^{-10}$ of $X^{\circ}$ differ from those of $X^{\circ}$ by at most $10^{-9}$; this applies to $Z$ and to $p$. Hence $|\langle Z'_a, Z'_b \rangle - \langle p_a, p_b \rangle| \leq 3 \cdot 10^{-9}$, and with statement (h) of Theorem \ref{thm:gseven}
+$$
+\sum_{a<b} \bigl( \langle Z'_a, Z'_b \rangle - \tau_{ab} \bigr)^2 \leq 55 \cdot 18 \cdot 10^{-18} + 2 \cdot 2^{-45} < \tfrac{1}{9000} .
+$$
+This is the bound that the proof of Theorem \ref{thm:thomson11} takes from Theorem \ref{thm:routeg}, and the arguments of Section \ref{sec:n11full} apply to $Z'$ with the numbering $s$ in the place of the numbering of Theorem \ref{thm:routeg}: the alignment, the bound for the displacement and the place of a minimizer give an orthogonal map $U$ such that $U Z'$ lies within $10^{-11}$ of $p$ and satisfies the condition of the gauge. Since $E(U Z') = E(Z)$ and $Z$ is critical, uniqueness gives $U Z' = Z$. In Lean this is \lean{N11.Analytic.symmetry\_of}, and \lean{N11.Analytic.thomson11\_sym\_of} is Theorem \ref{thm:thomson11} together with these symmetries (file \file{Symmetry.lean}).
+
+For $s = \sigma_A$ the map $U$ fixes the points $Z_1$, $Z_5$, $Z_6$ and exchanges $Z_2$ and $Z_8$. So it fixes the vectors $Z_5 - Z_1$ and $Z_6 - Z_1$ and reverses $Z_2 - Z_8$. These three vectors are linearly independent, since $Z_2$ and $Z_8$ lie on different sides of the plane through $Z_1$, $Z_5$, $Z_6$. By Cramer's rule $U$ is the reflection in the plane orthogonal to $Z_2 - Z_8$, that is, $U = R_A$. In the same way, with the points $Z_1$, $Z_3$, $Z_4$ and the pair $Z_2$, $Z_{11}$, the map $U$ of $\sigma_B$ is $R_B$. The vector $d = Z_2 + Z_7 - Z_8 - Z_{11}$ is reversed by both reflections, so it is a multiple of both normals. They are not parallel, since $Z_1$ does not lie in the plane through $Z_2$, $Z_8$, $Z_{11}$; hence $d = 0$. So $R_A$ maps $Z_2 - Z_{11}$ to $Z_8 - Z_7 = Z_2 - Z_{11}$, and a reflection fixes only the vectors orthogonal to its normal: the two planes are orthogonal. This proves (e). In Lean these are \lean{N11.Structure.reflect\_of\_symmetry} and \lean{N11.Structure.perp\_of\_reflections} (file \file{Reflection.lean}).
+
+\subsection{No further symmetries}
+
+Let $U$ be an orthogonal map that maps every point of $Z$ to a point of $Z$. Then $U Z_i = Z_{\sigma(i)}$ for a permutation $\sigma$, and $U$ maps a plane that leaves the other points on one side to such a plane, so $\sigma$ maps the faces of Table \ref{tab:faces} to faces. A permutation with this property is one of $\mathrm{id}$, $\sigma_A$, $\sigma_B$ and $\sigma_A \sigma_B$. Indeed, $\sigma$ maps the six neighbours of the point $1$ to neighbours of $\sigma(1)$, and $1$ is the only point with at least six neighbours, so $\sigma(1) = 1$. The points $3$ and $10$ are the only neighbours $y$ of $1$ with the following property: for the two faces $\{1, y, z\}$ and $\{1, y, z'\}$ at the edge $\{1, y\}$ there is a point $w \neq 1$ such that $\{y, z, w\}$ and $\{y, z', w\}$ are faces. So $\sigma(3) \in \{3, 10\}$, and $\sigma(8)$ is one of the two points that form a face with $1$ and $\sigma(3)$. These four choices are those of the four permutations. A permutation that maps faces to faces and fixes the vertices $1$, $3$, $8$ of a face is the identity, since every edge lies in exactly two faces. So $U$ agrees on the points of $Z$ with one of $\mathrm{id}$, $R_A$, $R_B$ and $R_A R_B$. The vectors $Z_2 - Z_1$, $Z_3 - Z_1$ and $Z_4 - Z_1$ are linearly independent, so $U$ is this map. This proves (f). In Lean this is \lean{N11.Structure.symmetry\_group} (file \file{Group.lean}).
+
 \section{The proof in Lean}\label{sec:lean}
 
 The proof of Theorem \ref{thm:thomson11} in Lean has three parts. The library of checkers contains the checkers and their theorems of soundness (\file{LeanCode/CAP/}, \file{LeanCode/N11/ParallelResearch1/Circ/}, \file{LeanCode/N11/Local/}). The generated modules contain the data of the certificates and end with Theorems \ref{thm:routeg} and \ref{thm:gseven} (\file{Certificates/}). The $\factNthAnaFiles$ files of the analytic part (\file{LeanCode/N11/Analytic/}), with \factNthAnaLines{} lines, prove \lean{N11.thomson11\_of}. This theorem has five hypotheses: the structure of Theorem \ref{thm:gseven} with bounds for its constants, statement (h), Theorem \ref{thm:routeg} together with \eqref{eq:n11pen}, a configuration of distinct points of the sphere with energy at most $\tilde E$, and the distance $5 \cdot 10^{-16}$ between $p$ and $X^{\circ}$. The module \file{Certificates/Theorem/T6A.lean} applies it to the theorems of the generated modules. It proves the bounds for the constants and the $33$ comparisons of coordinates by $\factNthStmtKernelChecks$ evaluations of the kernel on the data of the generated modules; the largest difference between a coordinate of $p$ and of $X^{\circ}$ is $\factNthCoordDiff$. It tests that \lean{N11.T6A.thomson11} depends on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only. No step uses \lean{native\_decide} or \lean{sorry}. Finally \file{Showcase_WithProofs.lean} passes to points of the Euclidean space and to linear isometries, and it adds the converse of the case of equality, which is (A1).
+
+The proof of Theorem \ref{thm:structure} in Lean is in the folder \file{LeanCode/N11/Structure/}, with $6$ files and $1{,}496$ lines. The file \file{Statement.lean} states the theorem with coordinates, as the proposition \lean{N11.Thomson11Structure}, and \file{Main.lean} proves it as \lean{N11.thomson11\_structure\_of}, from the same five hypotheses as \lean{N11.thomson11\_of}. The kernel evaluates checks on the table $X^{\circ}$ and on the list of faces only; no further certificate is used. \file{Showcase_WithProofs.lean} applies \lean{N11.thomson11\_structure\_of} to the theorems of the generated modules and passes to points of the Euclidean space, linear isometries and reflections, as \lean{Thomson11.thomson\_11\_structure}. It tests that this theorem depends on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} only.
 
 \end{document}
